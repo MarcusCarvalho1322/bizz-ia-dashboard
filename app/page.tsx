@@ -30,7 +30,7 @@ export default function Dashboard() {
   const fetchLeads = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/leads');
+      const res = await fetch(`/api/leads?search=${search}`);
       const data = await res.json();
       setLeads(data.leads || []);
       setStats(data.stats || { total: 0, count: 0 });
@@ -99,10 +99,13 @@ export default function Dashboard() {
               placeholder="Pesquisar Infrator, CNPJ ou Município..."
               className="w-full bg-slate-800 border-none rounded-xl py-4 pl-12 pr-4 text-white placeholder-slate-500 focus:ring-2 focus:ring-green-500/50 transition outline-none"
               onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && fetchLeads()}
             />
             <span className="absolute left-4 top-4 text-slate-500">🔍</span>
           </div>
-          <button className="px-6 py-4 bg-green-500 hover:bg-green-400 text-black font-bold rounded-xl transition duration-300 shadow-[0_0_20px_rgba(34,197,94,0.3)]">
+          <button
+            onClick={fetchLeads}
+            className="px-6 py-4 bg-green-500 hover:bg-green-400 text-black font-bold rounded-xl transition duration-300 shadow-[0_0_20px_rgba(34,197,94,0.3)]">
             FILTRAR DADOS
           </button>
         </div>
